@@ -1,0 +1,97 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://example.org/ontology#> .
+
+# ─────────────────────────────────────────────
+#  Classes
+# ─────────────────────────────────────────────
+ex:Person a owl:Class ;
+    rdfs:label "Person"@ko ;
+    rdfs:comment "사람을 나타내는 클래스"@ko .
+
+ex:Employee a owl:Class ;
+    rdfs:subClassOf ex:Person ;
+    rdfs:label "Employee"@ko ;
+    rdfs:comment "직원을 나타내는 클래스"@ko .
+
+ex:Organization a owl:Class ;
+    rdfs:label "Organization"@ko ;
+    rdfs:comment "조직을 나타내는 클래스"@ko .
+
+# ─────────────────────────────────────────────
+#  Properties
+# ─────────────────────────────────────────────
+ex:name a owl:DatatypeProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range  xsd:string ;
+    rdfs:label  "이름" .
+
+ex:age a owl:DatatypeProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range  xsd:integer ;
+    rdfs:label  "나이" .
+
+ex:email a owl:DatatypeProperty ;
+    rdfs:domain ex:Person ;
+    rdfs:range  xsd:string ;
+    rdfs:label  "이메일" .
+
+ex:department a owl:DatatypeProperty ;
+    rdfs:domain ex:Employee ;
+    rdfs:range  xsd:string ;
+    rdfs:label  "부서" .
+
+ex:worksFor a owl:ObjectProperty ;
+    rdfs:domain ex:Employee ;
+    rdfs:range  ex:Organization ;
+    rdfs:label  "근무처" .
+
+ex:orgName a owl:DatatypeProperty ;
+    rdfs:domain ex:Organization ;
+    rdfs:range  xsd:string ;
+    rdfs:label  "조직명" .
+
+# ─────────────────────────────────────────────
+#  Individuals – Organizations
+# ─────────────────────────────────────────────
+ex:OrgTechCorp a ex:Organization ;
+    ex:orgName "TechCorp Inc." .
+
+ex:OrgDataLabs a ex:Organization ;
+    ex:orgName "Data Labs Korea" .
+
+# ─────────────────────────────────────────────
+#  Individuals – Persons / Employees
+# ─────────────────────────────────────────────
+ex:person1 a ex:Person ;
+    ex:name  "홍길동" ;
+    ex:age   30 ;
+    ex:email "hong@example.org" .
+
+ex:person2 a ex:Person ;
+    ex:name  "김철수" ;
+    ex:age   25 ;
+    ex:email "kim@example.org" .
+
+ex:employee1 a ex:Employee ;
+    ex:name       "이영희" ;
+    ex:age        35 ;
+    ex:email      "lee@example.org" ;
+    ex:department "Engineering" ;
+    ex:worksFor   ex:OrgTechCorp .
+
+ex:employee2 a ex:Employee ;
+    ex:name       "박민준" ;
+    ex:age        28 ;
+    ex:email      "park@example.org" ;
+    ex:department "Data Science" ;
+    ex:worksFor   ex:OrgDataLabs .
+
+ex:employee3 a ex:Employee ;
+    ex:name       "최수연" ;
+    ex:age        32 ;
+    ex:email      "choi@example.org" ;
+    ex:department "Engineering" ;
+    ex:worksFor   ex:OrgTechCorp .
